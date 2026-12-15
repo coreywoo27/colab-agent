@@ -1,0 +1,4 @@
+interface:
+  display_name: "Colab for Agent"
+  short_description: "用命令行执行 Colab 实验，取回结果、检查点并安全释放实例"
+  default_prompt: "使用 $colab-agent 在指定工作区运行我的 Colab 实验并取回结果。"

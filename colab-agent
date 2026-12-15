@@ -1,0 +1,5 @@
+#!/bin/bash
+# Managed by colab-agent/install.command
+set -eu
+base="$HOME/.local/share/colab-agent"
+exec "$base/venv/bin/python" -Es "$base/agent.py" "$@"
