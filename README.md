@@ -100,4 +100,4 @@ WORKSPACE="$HOME/Projects/demo"
 - 仅运行可信代码，先看清单。不要把密码、令牌或私钥放进脚本、参数和输出。Drive 专用账号的可见范围决定 VM 能读取哪些数据。
 - 本机状态位于 `~/.local/state/colab-agent/`。任务记录和结果可能含本机路径、账号、参数及业务数据，不要提交到仓库或直接分享。
 - 升级前先收取正在运行的任务。解压新版后重新执行安装和离线验证。卸载及文件位置见 [维护说明](docs/guide.md#安装位置与维护)。
-- 本版在 Apple Silicon 上使用模拟 CLI 和合成数据验证。Intel 安装及真实 Colab、Drive 联调尚未验证。详见 [验证与打包](docs/maintenance.md)。
+- 本版在 Apple Silicon 上使用模拟 CLI 和合成数据验证。详见 [验证与打包](docs/maintenance.md)。
