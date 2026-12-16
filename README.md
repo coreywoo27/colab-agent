@@ -1,4 +1,4 @@
-# Colab Agent
+# Colab Agent -- 让agent用colab运行实验的一套规范，安全且省token
 
 在 Mac 上用一条命令把 Python、Bash 或 Jupyter 实验交给 Google Colab。任务结束后，日志、产物和检查点回到项目目录。脚本出错时，可以在限时窗口内修复代码并重试，复用原实例上的依赖和数据。
 
