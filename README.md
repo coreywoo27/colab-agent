@@ -8,17 +8,27 @@
 
 ## 安装与第一条命令
 
-需要 macOS、终端和网络。安装器会准备独立的 Python 3.12 环境及锁定版本的依赖，无需 sudo。首次安装需联网下载依赖。运行云端实验还需要有 Colab 使用权限的 Google 账号。小脚本无需配置 Drive 或 Google Cloud 项目。
+1. [下载 macOS 安装包](https://github.com/coreywoo27/colab-agent/releases/download/v0.1.0/colab-agent-v0.1.0-macos.zip)，双击 ZIP 解压。
+2. 打开解压后的 `colab-agent` 文件夹，双击 **`install.command`**，按提示完成 Google 授权。
 
-在仓库的 **Releases** 页面下载 `colab-agent-v0.1.0-macos.zip` 和 `SHA256SUMS`，将两者放在同一目录，在该目录打开终端。校验结果应显示 `OK`，否则停止安装。如果已克隆仓库，直接从仓库根目录执行第二组命令。
+首次安装需要联网，不会申请 Colab 实例。安装器会安装命令行工具和 Codex 技能，并在 Codex 的 `AGENTS.md` 中追加使用说明。
+
+<details>
+<summary>可选 · 校验下载文件（SHA256）</summary>
+
+如需在安装前核对文件完整性，可另行下载 [SHA256SUMS](https://github.com/coreywoo27/colab-agent/releases/download/v0.1.0/SHA256SUMS)，与 ZIP 放在同一目录。在该目录打开终端，运行以下命令。
 
 ```bash
 shasum -a 256 -c SHA256SUMS
-unzip colab-agent-v0.1.0-macos.zip
-cd colab-agent
 ```
 
-以下命令跳过登录，不会申请 Colab 实例。安装器会将 CLI 写入 `~/.local/bin`，并安装 Codex 技能。默认还会在 Codex 的 `AGENTS.md` 中追加一段使用说明。若不希望追加，安装时加 `--no-global`。
+看到 `OK` 即为校验成功。如果校验失败，请重新下载后再安装。
+
+</details>
+
+### 可选 · 暂不登录，先在本机验证
+
+在解压后的 `colab-agent` 目录或克隆的仓库根目录打开终端。若不希望追加全局指令，安装时加 `--no-global`。
 
 ```bash
 bash install.command --no-login
@@ -32,11 +42,10 @@ CA="$HOME/.local/bin/colab-agent"
 
 ### 第一次云端运行
 
-登录时仅在自己的终端输入授权码。不要把授权码发给 Agent。以下最后一条命令会使用 Colab CPU 配额，设置了 10 分钟总时限，并关闭失败后的保留窗口。
+在项目根目录打开终端。如果安装时跳过了登录，先运行 `~/.local/bin/colab-agent login`，授权码只填回本人终端。下面的 run 命令会使用 Colab CPU 配额，限时 10 分钟，关闭失败后的保留窗口。
 
 ```bash
 CA="$HOME/.local/bin/colab-agent"
-"$CA" login
 "$CA" doctor
 "$CA" run --auto --max-minutes 10 --repair-minutes 0 \
   --expect outputs/summary.json examples smoke.py
