@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     ".gitignore",
     "CHANGELOG.md",
+    "LICENSE",
     "README.md",
     "agent.py",
     "assets.py",
